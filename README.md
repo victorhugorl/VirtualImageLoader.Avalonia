@@ -80,9 +80,9 @@ Se quiser **SVG**, **cache em disco** ou **mudar o limite de RAM**, configure no
 ```csharp
 using System;
 using System.IO;
-using VirtualImageLoader.Caching;
-using VirtualImageLoader.Pipeline;
-using VirtualImageLoader.Svg; // Só precisa se adicionou VirtualImageLoader.Avalonia.Svg
+using VirtualImageLoader.Avalonia.Caching;
+using VirtualImageLoader.Avalonia.Pipeline;
+using VirtualImageLoader.Avalonia.Svg; // Só precisa se adicionou VirtualImageLoader.Avalonia.Svg
 
 public override void OnFrameworkInitializationCompleted()
 {
@@ -329,8 +329,8 @@ O `SvgImageFormatDecoder` lê o `.svg` (por extensão `.svg`, `Content-Type: ima
 Se quiser baixar e aquecer o cache antes mesmo de o usuário rolar a tela (por exemplo, as próximas 10 imagens de um carrossel ou galeria):
 
 ```csharp
-using VirtualImageLoader.Pipeline;
-using VirtualImageLoader.Virtualization;
+using VirtualImageLoader.Avalonia.Pipeline;
+using VirtualImageLoader.Avalonia.Virtualization;
 
 // Crie uma vez (ex: no ViewModel ou serviço)
 var prefetcher = new ImagePrefetcher(VirtualImagePipeline.Default);
@@ -361,7 +361,7 @@ A biblioteca usa a interface `IImageFormatDecoder`. Você pode criar decoders pa
 ```csharp
 using System.Threading.Tasks;
 using Avalonia;
-using VirtualImageLoader.Formats;
+using VirtualImageLoader.Avalonia.Formats;
 
 public sealed class MeuFormatoDecoder : IImageFormatDecoder
 {
@@ -428,7 +428,7 @@ Quer carregar imagens de um **arquivo `.zip`**, **banco SQLite** ou **API com au
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
-using VirtualImageLoader.Sources;
+using VirtualImageLoader.Avalonia.Sources;
 
 public sealed class BancoDeDadosSourceProvider : ISourceProvider
 {

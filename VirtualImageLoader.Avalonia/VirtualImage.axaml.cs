@@ -5,21 +5,23 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Logging;
+using Avalonia.LogicalTree;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media;
 using Avalonia.VisualTree;
-using VirtualImageLoader.Leases;
-using VirtualImageLoader.Pipeline;
-using VirtualImageLoader.Sources;
-using VirtualImageLoader.Virtualization;
+using VirtualImageLoader.Avalonia.Leases;
+using VirtualImageLoader.Avalonia.Pipeline;
+using VirtualImageLoader.Avalonia.Sources;
+using VirtualImageLoader.Avalonia.Virtualization;
 
-namespace VirtualImageLoader;
+namespace VirtualImageLoader.Avalonia;
 
 /// <summary>
 /// Virtualization-aware Avalonia image control with viewport gating, offscreen handle release,
 /// debounce for fast scrolling, automatic pixel downsampling, and deterministic resource cleanup.
 /// </summary>
-public class VirtualImage : TemplatedControl, IDisposable {
+public class VirtualImage : TemplatedControl, IDisposable
+{
     public static readonly StyledProperty<IImageLoaderService?> PipelineProperty =
         AvaloniaProperty.Register<VirtualImage, IImageLoaderService?>(nameof(Pipeline));
 
@@ -88,6 +90,12 @@ public class VirtualImage : TemplatedControl, IDisposable {
             nameof(CurrentImage),
             v => v._currentImage);
 
+    public static readonly StyledProperty<double?> CodeWidthProperty =
+        AvaloniaProperty.Register<VirtualImage, double?>(nameof(CodeWidth));
+
+    public static readonly StyledProperty<double?> CodeHeightProperty =
+        AvaloniaProperty.Register<VirtualImage, double?>(nameof(CodeHeight));
+
     private readonly Uri? _baseUri;
     private readonly RequestGenerationGate _gate = new();
     private readonly ParametrizedLogger? _logger;
@@ -104,7 +112,8 @@ public class VirtualImage : TemplatedControl, IDisposable {
     private int _activeDecodeHeight;
     private bool _disposed;
 
-    static VirtualImage() {
+    static VirtualImage()
+    {
         AffectsRender<VirtualImage>(
             CurrentImageProperty,
             PlaceholderImageProperty,
@@ -123,117 +132,152 @@ public class VirtualImage : TemplatedControl, IDisposable {
             StateProperty);
     }
 
-    public VirtualImage() : this((Uri?)null) {
+    public VirtualImage() : this((Uri?)null)
+    {
     }
 
-    public VirtualImage(Uri? baseUri) {
+    public VirtualImage(Uri? baseUri)
+    {
         _baseUri = baseUri;
         _logger = Logger.TryGet(LogEventLevel.Error, "VirtualImageLoader");
         EffectiveViewportChanged += OnEffectiveViewportChanged;
     }
 
     public VirtualImage(IServiceProvider serviceProvider)
-        : this((serviceProvider?.GetService(typeof(IUriContext)) as IUriContext)?.BaseUri) {
+        : this((serviceProvider?.GetService(typeof(IUriContext)) as IUriContext)?.BaseUri)
+    {
     }
 
-    public IImageLoaderService? Pipeline {
+    public IImageLoaderService? Pipeline
+    {
         get => GetValue(PipelineProperty);
         set => SetValue(PipelineProperty, value);
     }
 
-    public string? Source {
+    public string? Source
+    {
         get => GetValue(SourceProperty);
         set => SetValue(SourceProperty, value);
     }
 
-    public IImage? PlaceholderImage {
+    public IImage? PlaceholderImage
+    {
         get => GetValue(PlaceholderImageProperty);
         set => SetValue(PlaceholderImageProperty, value);
     }
 
-    public IImage? FallbackImage {
+    public IImage? FallbackImage
+    {
         get => GetValue(FallbackImageProperty);
         set => SetValue(FallbackImageProperty, value);
     }
 
-    public Stretch Stretch {
+    public Stretch Stretch
+    {
         get => GetValue(StretchProperty);
         set => SetValue(StretchProperty, value);
     }
 
-    public StretchDirection StretchDirection {
+    public StretchDirection StretchDirection
+    {
         get => GetValue(StretchDirectionProperty);
         set => SetValue(StretchDirectionProperty, value);
     }
 
-    public bool AutoDecodeSize {
+    public bool AutoDecodeSize
+    {
         get => GetValue(AutoDecodeSizeProperty);
         set => SetValue(AutoDecodeSizeProperty, value);
     }
 
-    public int? DecodeWidth {
+    public int? DecodeWidth
+    {
         get => GetValue(DecodeWidthProperty);
         set => SetValue(DecodeWidthProperty, value);
     }
 
-    public int? DecodeHeight {
+    public int? DecodeHeight
+    {
         get => GetValue(DecodeHeightProperty);
         set => SetValue(DecodeHeightProperty, value);
     }
 
-    public int DecodeSizeStep {
+    public int DecodeSizeStep
+    {
         get => GetValue(DecodeSizeStepProperty);
         set => SetValue(DecodeSizeStepProperty, value);
     }
 
-    public TimeSpan DebounceDelay {
+    public TimeSpan DebounceDelay
+    {
         get => GetValue(DebounceDelayProperty);
         set => SetValue(DebounceDelayProperty, value);
     }
 
-    public bool LoadOnlyWhenInViewport {
+    public bool LoadOnlyWhenInViewport
+    {
         get => GetValue(LoadOnlyWhenInViewportProperty);
         set => SetValue(LoadOnlyWhenInViewportProperty, value);
     }
 
-    public double ViewportPreloadMargin {
+    public double ViewportPreloadMargin
+    {
         get => GetValue(ViewportPreloadMarginProperty);
         set => SetValue(ViewportPreloadMarginProperty, value);
     }
 
-    public bool ReleaseWhenOffscreen {
+    public bool ReleaseWhenOffscreen
+    {
         get => GetValue(ReleaseWhenOffscreenProperty);
         set => SetValue(ReleaseWhenOffscreenProperty, value);
     }
 
-    public ImageLoadPriority? Priority {
+    public ImageLoadPriority? Priority
+    {
         get => GetValue(PriorityProperty);
         set => SetValue(PriorityProperty, value);
     }
 
-    public string? FormatHint {
+    public string? FormatHint
+    {
         get => GetValue(FormatHintProperty);
         set => SetValue(FormatHintProperty, value);
     }
 
-    public bool IsLoading {
+    public bool IsLoading
+    {
         get => _isLoading;
         private set => SetAndRaise(IsLoadingProperty, ref _isLoading, value);
     }
 
-    public ImageLoadState State {
+    public ImageLoadState State
+    {
         get => _state;
         private set => SetAndRaise(StateProperty, ref _state, value);
     }
 
-    public Exception? Failure {
+    public Exception? Failure
+    {
         get => _failure;
         private set => SetAndRaise(FailureProperty, ref _failure, value);
     }
 
-    public IImage? CurrentImage {
+    public IImage? CurrentImage
+    {
         get => _currentImage;
         private set => SetAndRaise(CurrentImageProperty, ref _currentImage, value);
+    }
+
+    public double? CodeWidth
+    {
+        get => GetValue(CodeWidthProperty);
+        set => SetValue(CodeWidthProperty, value);
+    }
+
+    public double? CodeHeight
+    {
+        get => GetValue(CodeHeightProperty);
+        set => SetValue(CodeHeightProperty, value);
     }
 
     internal bool HasActiveHandle => _gate.HasActiveHandle;
@@ -241,14 +285,16 @@ public class VirtualImage : TemplatedControl, IDisposable {
     /// <summary>
     /// Forces a reload of the current <see cref="Source"/> (useful for retrying after failure).
     /// </summary>
-    public void Reload() {
+    public void Reload()
+    {
         if (_disposed || !this.IsAttachedToVisualTree())
             return;
 
         ScheduleLoad();
     }
 
-    public void Dispose() {
+    public void Dispose()
+    {
         if (_disposed)
             return;
 
@@ -260,7 +306,8 @@ public class VirtualImage : TemplatedControl, IDisposable {
         _gate.Dispose();
     }
 
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change) {
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
         base.OnPropertyChanged(change);
         if (_disposed)
             return;
@@ -269,34 +316,42 @@ public class VirtualImage : TemplatedControl, IDisposable {
             change.Property == PipelineProperty ||
             change.Property == DecodeWidthProperty ||
             change.Property == DecodeHeightProperty ||
-            change.Property == FormatHintProperty) {
+            change.Property == CodeWidthProperty ||
+            change.Property == CodeHeightProperty ||
+            change.Property == FormatHintProperty)
+        {
             ScheduleLoad();
         }
-        else if (change.Property == IsVisibleProperty) {
+        else if (change.Property == IsVisibleProperty)
+        {
             if (!IsVisible && ReleaseWhenOffscreen)
                 ReleaseOffscreen();
             else if (IsVisible)
                 ScheduleLoad();
         }
-        else if (change.Property == BoundsProperty && AutoDecodeSize && State == ImageLoadState.Loaded) {
+        else if (change.Property == BoundsProperty && AutoDecodeSize && State == ImageLoadState.Loaded)
+        {
             var (targetW, targetH) = ComputeTargetDecodeSize();
             if (targetW > _activeDecodeWidth || targetH > _activeDecodeHeight)
                 ScheduleLoad();
         }
     }
 
-    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e) {
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
         base.OnAttachedToVisualTree(e);
         if (!_disposed && !string.IsNullOrWhiteSpace(Source))
             ScheduleLoad();
     }
 
-    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e) {
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
         ReleaseAll(ImageLoadState.Unloaded);
         base.OnDetachedFromVisualTree(e);
     }
 
-    private void OnEffectiveViewportChanged(object? sender, EffectiveViewportChangedEventArgs e) {
+    private void OnEffectiveViewportChanged(object? sender, EffectiveViewportChangedEventArgs e)
+    {
         if (_disposed)
             return;
 
@@ -313,7 +368,8 @@ public class VirtualImage : TemplatedControl, IDisposable {
         _isStrictlyVisible = strictlyVisible;
         _isWithinPreloadMargin = withinMargin;
 
-        if (!withinMargin) {
+        if (!withinMargin)
+        {
             if (ReleaseWhenOffscreen && (State == ImageLoadState.Loaded || State == ImageLoadState.Loading))
                 ReleaseOffscreen();
             else if (LoadOnlyWhenInViewport && State == ImageLoadState.Unloaded && !string.IsNullOrWhiteSpace(Source))
@@ -323,19 +379,29 @@ public class VirtualImage : TemplatedControl, IDisposable {
 
         if ((!wasWithin || State == ImageLoadState.DeferredOffscreen) &&
             this.IsAttachedToVisualTree() &&
-            !string.IsNullOrWhiteSpace(Source)) {
+            !string.IsNullOrWhiteSpace(Source))
+        {
             ScheduleLoad();
         }
     }
 
-    private void ReleaseOffscreen() {
+    protected override void OnDetachedFromLogicalTree(LogicalTreeAttachmentEventArgs e)
+    {
+        if(!_disposed)
+            ReleaseOffscreen();
+        base.OnDetachedFromLogicalTree(e);
+    }
+
+    private void ReleaseOffscreen()
+    {
         CurrentImage = null;
         _gate.CancelAndRelease();
         IsLoading = false;
         State = ImageLoadState.DeferredOffscreen;
     }
 
-    private void ReleaseAll(ImageLoadState targetState) {
+    private void ReleaseAll(ImageLoadState targetState)
+    {
         CurrentImage = null;
         _gate.CancelAndRelease();
         IsLoading = false;
@@ -343,22 +409,26 @@ public class VirtualImage : TemplatedControl, IDisposable {
         State = targetState;
     }
 
-    private async void ScheduleLoad() {
+    private async void ScheduleLoad()
+    {
         if (_disposed)
             return;
 
         var source = Source;
-        if (!this.IsAttachedToVisualTree() || !IsVisible) {
+        if (!this.IsAttachedToVisualTree() || !IsVisible)
+        {
             ReleaseAll(ImageLoadState.Unloaded);
             return;
         }
 
-        if (string.IsNullOrWhiteSpace(source)) {
+        if (string.IsNullOrWhiteSpace(source))
+        {
             ReleaseAll(ImageLoadState.Unloaded);
             return;
         }
 
-        if (LoadOnlyWhenInViewport && _hasViewportObservation && !_isWithinPreloadMargin) {
+        if (LoadOnlyWhenInViewport && _hasViewportObservation && !_isWithinPreloadMargin)
+        {
             ReleaseOffscreen();
             return;
         }
@@ -373,14 +443,16 @@ public class VirtualImage : TemplatedControl, IDisposable {
         Exception? error = null;
         var cancelled = false;
 
-        try {
+        try
+        {
             var delay = DebounceDelay;
             if (delay > TimeSpan.Zero)
                 await Task.Delay(delay, token.CancellationToken);
 
             token.CancellationToken.ThrowIfCancellationRequested();
 
-            if (LoadOnlyWhenInViewport && _hasViewportObservation && !_isWithinPreloadMargin) {
+            if (LoadOnlyWhenInViewport && _hasViewportObservation && !_isWithinPreloadMargin)
+            {
                 ReleaseOffscreen();
                 return;
             }
@@ -404,22 +476,27 @@ public class VirtualImage : TemplatedControl, IDisposable {
 
             handle = await service.LoadAsync(request, token.CancellationToken);
         }
-        catch (OperationCanceledException) when (token.CancellationToken.IsCancellationRequested) {
+        catch (OperationCanceledException) when (token.CancellationToken.IsCancellationRequested)
+        {
             cancelled = true;
         }
-        catch (Exception ex) {
+        catch (Exception ex)
+        {
             error = ex;
             _logger?.Log(this, "VirtualImage failed loading '{0}': {1}", source, ex);
         }
 
-        if (_disposed) {
+        if (_disposed)
+        {
             handle?.Dispose();
             return;
         }
 
-        if (cancelled) {
+        if (cancelled)
+        {
             handle?.Dispose();
-            if (_gate.TryComplete(token)) {
+            if (_gate.TryComplete(token))
+            {
                 IsLoading = false;
                 State = ImageLoadState.Canceled;
             }
@@ -429,12 +506,14 @@ public class VirtualImage : TemplatedControl, IDisposable {
         if (!_gate.TryCommitHandle(token, handle))
             return;
 
-        if (handle is not null) {
+        if (handle is not null)
+        {
             CurrentImage = handle.Image;
             Failure = null;
             State = ImageLoadState.Loaded;
         }
-        else {
+        else
+        {
             CurrentImage = null;
             Failure = error;
             State = ImageLoadState.Failed;
@@ -444,10 +523,29 @@ public class VirtualImage : TemplatedControl, IDisposable {
             IsLoading = false;
     }
 
-    private (int Width, int Height) ComputeTargetDecodeSize() {
-        var layoutSize = new Size(
-            Bounds.Width > 0 ? Bounds.Width : (double.IsNaN(Width) ? 0 : Width),
-            Bounds.Height > 0 ? Bounds.Height : (double.IsNaN(Height) ? 0 : Height));
+    private (int Width, int Height) ComputeTargetDecodeSize()
+    {
+        var layoutWidth = Bounds.Width > 0
+            ? Bounds.Width
+            : (double.IsNaN(Width) ? 0 : Width);
+
+        if (CodeWidth is double cw && cw > 0)
+            layoutWidth = cw;
+
+        var layoutHeight = Bounds.Height > 0
+            ? Bounds.Height
+            : (double.IsNaN(Height) ? 0 : Height);
+
+        if (CodeHeight is double ch && ch > 0)
+            layoutHeight = ch;
+
+        if (layoutWidth <= 0 && HorizontalAlignment == HorizontalAlignment.Stretch)
+            layoutWidth = Bounds.Width > 0 ? Bounds.Width : 0;
+
+        if (layoutHeight <= 0 && VerticalAlignment == VerticalAlignment.Stretch)
+            layoutHeight = Bounds.Height > 0 ? Bounds.Height : 0;
+
+        var layoutSize = new Size(layoutWidth, layoutHeight);
 
         var scaling = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1.0;
 
@@ -460,30 +558,36 @@ public class VirtualImage : TemplatedControl, IDisposable {
             DecodeSizeStep);
     }
 
-    private Rect GetEffectiveLocalRect() {
+    private Rect GetEffectiveLocalRect()
+    {
         var w = Bounds.Width > 0 ? Bounds.Width : (!double.IsNaN(Width) && Width > 0 ? Width : 1);
         var h = Bounds.Height > 0 ? Bounds.Height : (!double.IsNaN(Height) && Height > 0 ? Height : 1);
         return new Rect(0, 0, w, h);
     }
 
-    private IImage? GetDisplayImage() {
+    private IImage? GetDisplayImage()
+    {
         if (CurrentImage is not null)
             return CurrentImage;
 
-        return State switch {
+        return State switch
+        {
             ImageLoadState.Loading or ImageLoadState.DeferredOffscreen => PlaceholderImage,
             ImageLoadState.Failed or ImageLoadState.Unloaded or ImageLoadState.Canceled => FallbackImage ?? PlaceholderImage,
             _ => FallbackImage ?? PlaceholderImage
         };
     }
 
-    public override void Render(DrawingContext context) {
+    public override void Render(DrawingContext context)
+    {
         var display = GetDisplayImage();
-        if (display is not null && Bounds.Width > 0 && Bounds.Height > 0) {
+        if (display is not null && Bounds.Width > 0 && Bounds.Height > 0)
+        {
             var viewport = new Rect(Bounds.Size);
             var sourceSize = display.Size;
 
-            if (sourceSize.Width > 0 && sourceSize.Height > 0) {
+            if (sourceSize.Width > 0 && sourceSize.Height > 0)
+            {
                 var scale = Stretch.CalculateScaling(Bounds.Size, sourceSize, StretchDirection);
                 var scaledSize = sourceSize * scale;
                 var destRect = viewport.CenterRect(new Rect(scaledSize)).Intersect(viewport);
@@ -502,17 +606,36 @@ public class VirtualImage : TemplatedControl, IDisposable {
         base.Render(context);
     }
 
-    protected override Size MeasureOverride(Size availableSize) {
+    protected override Size MeasureOverride(Size availableSize)
+    {
         var display = GetDisplayImage();
-        return display is not null
-            ? Stretch.CalculateSize(availableSize, display.Size, StretchDirection)
-            : base.MeasureOverride(availableSize);
+        if (display is not null)
+            return Stretch.CalculateSize(availableSize, display.Size, StretchDirection);
+
+        // Sem imagem ainda: respeita Stretch para "preencher" o espaço disponível
+        if (HorizontalAlignment == HorizontalAlignment.Stretch &&
+            VerticalAlignment == VerticalAlignment.Stretch &&
+            !double.IsInfinity(availableSize.Width) &&
+            !double.IsInfinity(availableSize.Height))
+        {
+            return availableSize;
+        }
+
+        return base.MeasureOverride(availableSize);
     }
 
-    protected override Size ArrangeOverride(Size finalSize) {
+    protected override Size ArrangeOverride(Size finalSize)
+    {
         var display = GetDisplayImage();
-        return display is not null
-            ? Stretch.CalculateSize(finalSize, display.Size, StretchDirection)
-            : base.ArrangeOverride(finalSize);
+        if (display is not null)
+            return Stretch.CalculateSize(finalSize, display.Size, StretchDirection);
+
+        if (HorizontalAlignment == HorizontalAlignment.Stretch &&
+            VerticalAlignment == VerticalAlignment.Stretch)
+        {
+            return finalSize;
+        }
+
+        return base.ArrangeOverride(finalSize);
     }
 }

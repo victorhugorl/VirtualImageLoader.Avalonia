@@ -1,6 +1,6 @@
 using System.Threading.Tasks;
 
-namespace VirtualImageLoader.Formats;
+namespace VirtualImageLoader.Avalonia.Formats;
 
 /// <summary>
 /// Extensible contract for decoding specific image formats (PNG, JPEG, WebP, SVG, AVIF, etc.).

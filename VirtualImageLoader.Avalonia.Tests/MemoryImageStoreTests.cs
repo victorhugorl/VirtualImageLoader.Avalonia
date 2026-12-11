@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Avalonia;
-using VirtualImageLoader.Caching;
-using VirtualImageLoader.Formats;
+using VirtualImageLoader.Avalonia.Caching;
+using VirtualImageLoader.Avalonia.Formats;
 using Xunit;
 
-namespace VirtualImageLoader.Tests;
+namespace VirtualImageLoader.Avalonia.Tests;
 
 public sealed class MemoryImageStoreTests {
     [Fact]

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace VirtualImageLoader.Formats;
+namespace VirtualImageLoader.Avalonia.Formats;
 
 /// <summary>
 /// Thread-safe registry of extensible image format decoders ordered by priority.

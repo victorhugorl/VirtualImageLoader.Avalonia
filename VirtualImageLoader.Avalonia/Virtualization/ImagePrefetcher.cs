@@ -3,9 +3,9 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using VirtualImageLoader.Sources;
+using VirtualImageLoader.Avalonia.Sources;
 
-namespace VirtualImageLoader.Virtualization;
+namespace VirtualImageLoader.Avalonia.Virtualization;
 
 /// <summary>
 /// Schedules low-priority background prefetching for upcoming virtualized items

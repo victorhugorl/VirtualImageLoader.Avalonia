@@ -5,9 +5,9 @@ using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using SkiaSharp;
 using Svg.Skia;
-using VirtualImageLoader.Formats;
+using VirtualImageLoader.Avalonia.Formats;
 
-namespace VirtualImageLoader.Svg;
+namespace VirtualImageLoader.Avalonia.Svg;
 
 /// <summary>
 /// Extensible <see cref="IImageFormatDecoder"/> for SVG vector graphics powered by Svg.Skia.

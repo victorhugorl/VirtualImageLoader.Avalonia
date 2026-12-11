@@ -4,20 +4,21 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Logging;
 using Avalonia.Media;
-using VirtualImageLoader.Leases;
-using VirtualImageLoader.Pipeline;
-using VirtualImageLoader.Sources;
+using VirtualImageLoader.Avalonia.Leases;
+using VirtualImageLoader.Avalonia.Pipeline;
+using VirtualImageLoader.Avalonia.Sources;
 
-namespace VirtualImageLoader;
+namespace VirtualImageLoader.Avalonia;
 
 /// <summary>
 /// Attached-property integration for <see cref="ImageBrush"/> with proper owner types,
 /// fallback support, and automatic handle cleanup on brush garbage collection.
 /// </summary>
 public static class VirtualImageBrushLoader {
-    private static readonly ParametrizedLogger? Logger =
-        Avalonia.Logging.Logger.TryGet(LogEventLevel.Error, "VirtualImageLoader");
+    private static readonly ParametrizedLogger? CurrentLogger =
+        Logger.TryGet(LogEventLevel.Error, "VirtualImageLoader");
 
+    
     private static readonly ConditionalWeakTable<ImageBrush, BrushState> States = new();
 
     public static readonly AttachedProperty<string?> SourceProperty =
@@ -121,7 +122,7 @@ public static class VirtualImageBrushLoader {
         catch (OperationCanceledException) when (token.CancellationToken.IsCancellationRequested) {
         }
         catch (Exception ex) {
-            Logger?.Log(brush, "VirtualImageBrushLoader failed: {0}", ex);
+            CurrentLogger?.Log(brush, "VirtualImageBrushLoader failed: {0}", ex);
         }
 
         if (!state.Gate.TryCommitHandle(token, handle))

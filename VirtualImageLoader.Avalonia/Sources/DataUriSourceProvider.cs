@@ -4,7 +4,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace VirtualImageLoader.Sources;
+namespace VirtualImageLoader.Avalonia.Sources;
 
 /// <summary>
 /// Resolves inline RFC 2397 <c>data:</c> URIs (base64 or UTF-8 encoded, e.g. inline SVG/WebP/PNG).

@@ -4,7 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Platform;
 
-namespace VirtualImageLoader.Sources;
+namespace VirtualImageLoader.Avalonia.Sources;
 
 /// <summary>
 /// Resolves Avalonia embedded assets (<c>avares:</c>, <c>resm:</c>, and relative asset paths).

@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using VirtualImageLoader.Sources;
+using VirtualImageLoader.Avalonia.Sources;
 
-namespace VirtualImageLoader.Pipeline;
+namespace VirtualImageLoader.Avalonia.Pipeline;
 
 /// <summary>
 /// Priority-aware async concurrency limiter that lets visible viewport requests jump ahead of prefetch work.

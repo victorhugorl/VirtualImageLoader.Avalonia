@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using VirtualImageLoader.Formats;
-using VirtualImageLoader.Leases;
+using VirtualImageLoader.Avalonia.Formats;
+using VirtualImageLoader.Avalonia.Leases;
 
-namespace VirtualImageLoader.Caching;
+namespace VirtualImageLoader.Avalonia.Caching;
 
 /// <summary>
 /// Byte-budgeted, O(1) LRU memory cache with deterministic resource disposal and shared cancellation.

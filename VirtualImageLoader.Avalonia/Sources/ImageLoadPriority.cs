@@ -1,4 +1,4 @@
-namespace VirtualImageLoader.Sources;
+namespace VirtualImageLoader.Avalonia.Sources;
 
 /// <summary>
 /// Scheduling priority for image fetch and decode operations.

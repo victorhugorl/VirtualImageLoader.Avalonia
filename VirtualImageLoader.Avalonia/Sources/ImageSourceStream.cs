@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Threading.Tasks;
 
-namespace VirtualImageLoader.Sources;
+namespace VirtualImageLoader.Avalonia.Sources;
 
 /// <summary>
 /// Wraps a resolved image byte stream together with source metadata and deterministic cleanup.

@@ -1,6 +1,6 @@
 using System;
 
-namespace VirtualImageLoader.Caching;
+namespace VirtualImageLoader.Avalonia.Caching;
 
 /// <summary>
 /// Configuration options for <see cref="MemoryImageStore"/>.

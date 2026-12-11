@@ -4,6 +4,11 @@
     <AssemblyName>VirtualImageLoader.Avalonia.Svg</AssemblyName>
     <Title>VirtualImageLoader.Avalonia.Svg</Title>
     <Description>SVG format decoder plugin for VirtualImageLoader.Avalonia.</Description>
+    <Version>1.0.0</Version>
+    <Authors>Victor Lima;Jayme Fernandes</Authors>
+    <RepositoryUrl>https://github.com/victorhugorl/VirtualImageLoader.Avalonia</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/victorhugorl/VirtualImageLoader.Avalonia</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
   <ItemGroup>

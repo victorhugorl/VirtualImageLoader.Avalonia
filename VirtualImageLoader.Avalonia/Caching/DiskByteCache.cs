@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace VirtualImageLoader.Caching;
+namespace VirtualImageLoader.Avalonia.Caching;
 
 /// <summary>
 /// Streaming disk cache with LRU size quota and max-age expiration.

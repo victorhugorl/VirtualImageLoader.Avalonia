@@ -4,13 +4,13 @@ using System.Text;
 using System.Threading.Tasks;
 using Avalonia;
 using SkiaSharp;
-using VirtualImageLoader.Formats;
-using VirtualImageLoader.Pipeline;
-using VirtualImageLoader.Sources;
-using VirtualImageLoader.Svg;
+using VirtualImageLoader.Avalonia.Formats;
+using VirtualImageLoader.Avalonia.Pipeline;
+using VirtualImageLoader.Avalonia.Sources;
+using VirtualImageLoader.Avalonia.Svg;
 using Xunit;
 
-namespace VirtualImageLoader.Tests;
+namespace VirtualImageLoader.Avalonia.Tests;
 
 public sealed class ImageFormatAndSvgTests {
     public ImageFormatAndSvgTests() {

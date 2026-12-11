@@ -1,7 +1,7 @@
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace VirtualImageLoader.Sources;
+namespace VirtualImageLoader.Avalonia.Sources;
 
 /// <summary>
 /// Resolves an <see cref="ImageFetchRequest"/> into an encoded byte stream.

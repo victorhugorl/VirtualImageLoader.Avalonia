@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Threading;
 
-namespace VirtualImageLoader.Formats;
+namespace VirtualImageLoader.Avalonia.Formats;
 
 /// <summary>
 /// Context passed to an <see cref="IImageFormatDecoder"/> during decoding.

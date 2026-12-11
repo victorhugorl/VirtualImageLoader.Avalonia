@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
-using VirtualImageLoader.Caching;
-using VirtualImageLoader.Formats;
-using VirtualImageLoader.Sources;
+using VirtualImageLoader.Avalonia.Caching;
+using VirtualImageLoader.Avalonia.Formats;
+using VirtualImageLoader.Avalonia.Sources;
 
-namespace VirtualImageLoader.Pipeline;
+namespace VirtualImageLoader.Avalonia.Pipeline;
 
 /// <summary>
 /// Fluent builder for configuring a <see cref="VirtualImagePipeline"/>.

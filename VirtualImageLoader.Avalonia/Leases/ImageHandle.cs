@@ -2,7 +2,7 @@ using System;
 using Avalonia;
 using Avalonia.Media;
 
-namespace VirtualImageLoader.Leases;
+namespace VirtualImageLoader.Avalonia.Leases;
 
 /// <summary>
 /// Factory helpers for creating <see cref="IImageHandle"/> instances in custom loaders.

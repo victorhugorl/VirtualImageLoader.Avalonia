@@ -4,12 +4,12 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using VirtualImageLoader.Caching;
-using VirtualImageLoader.Formats;
-using VirtualImageLoader.Leases;
-using VirtualImageLoader.Sources;
+using VirtualImageLoader.Avalonia.Caching;
+using VirtualImageLoader.Avalonia.Formats;
+using VirtualImageLoader.Avalonia.Leases;
+using VirtualImageLoader.Avalonia.Sources;
 
-namespace VirtualImageLoader.Pipeline;
+namespace VirtualImageLoader.Avalonia.Pipeline;
 
 /// <summary>
 /// Orchestrates source resolution, streaming disk cache, priority-scheduled decoding,

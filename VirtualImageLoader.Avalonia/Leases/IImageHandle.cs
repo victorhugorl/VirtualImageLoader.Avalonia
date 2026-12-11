@@ -2,7 +2,7 @@ using System;
 using Avalonia;
 using Avalonia.Media;
 
-namespace VirtualImageLoader.Leases;
+namespace VirtualImageLoader.Avalonia.Leases;
 
 /// <summary>
 /// Represents an owned consumer handle to a decoded image.

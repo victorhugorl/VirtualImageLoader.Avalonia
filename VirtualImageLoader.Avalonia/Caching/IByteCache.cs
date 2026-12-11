@@ -2,7 +2,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace VirtualImageLoader.Caching;
+namespace VirtualImageLoader.Avalonia.Caching;
 
 /// <summary>
 /// Persistent byte cache for encoded network image payloads.

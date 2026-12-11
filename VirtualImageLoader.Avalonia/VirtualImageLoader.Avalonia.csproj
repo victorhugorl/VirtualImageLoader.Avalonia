@@ -1,13 +1,23 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <RootNamespace>VirtualImageLoader</RootNamespace>
+    <RootNamespace>VirtualImageLoader.Avalonia</RootNamespace>
     <AssemblyName>VirtualImageLoader.Avalonia</AssemblyName>
     <Title>VirtualImageLoader.Avalonia</Title>
     <Description>Memory-bounded, virtualization-aware asynchronous image loader for Avalonia with extensible format decoding.</Description>
+
+    <Version>1.0.0</Version>
+    <Authors>Victor Lima;Jayme Fernandes</Authors>
+    <RepositoryUrl>https://github.com/victorhugorl/VirtualImageLoader.Avalonia</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/victorhugorl/VirtualImageLoader.Avalonia</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Avalonia" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
 
   <ItemGroup>

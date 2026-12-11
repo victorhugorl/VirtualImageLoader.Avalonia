@@ -1,6 +1,6 @@
 using System;
 
-namespace VirtualImageLoader.Caching;
+namespace VirtualImageLoader.Avalonia.Caching;
 
 /// <summary>
 /// Composite cache key separating variants by source, base URI, and target decode bounds.

@@ -1,11 +1,10 @@
 <Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:controls="using:VirtualImageLoader">
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <Design.PreviewWith>
-    <controls:VirtualImage Width="120" Height="120" />
+    <VirtualImage Width="120" Height="120" />
   </Design.PreviewWith>
 
-  <Style Selector="controls|VirtualImage">
+  <Style Selector="VirtualImage">
     <Setter Property="Template">
       <ControlTemplate>
         <Grid>

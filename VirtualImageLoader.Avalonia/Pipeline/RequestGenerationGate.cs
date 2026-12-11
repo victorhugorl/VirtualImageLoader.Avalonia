@@ -1,8 +1,8 @@
 using System;
 using System.Threading;
-using VirtualImageLoader.Leases;
+using VirtualImageLoader.Avalonia.Leases;
 
-namespace VirtualImageLoader.Pipeline;
+namespace VirtualImageLoader.Avalonia.Pipeline;
 
 /// <summary>
 /// Coordinates generation-versioned async requests and owns the active <see cref="IImageHandle"/>.

@@ -4,7 +4,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace VirtualImageLoader.Sources;
+namespace VirtualImageLoader.Avalonia.Sources;
 
 /// <summary>
 /// Downloads HTTP/HTTPS image streams while tying <see cref="HttpResponseMessage"/> disposal to stream lifetime.

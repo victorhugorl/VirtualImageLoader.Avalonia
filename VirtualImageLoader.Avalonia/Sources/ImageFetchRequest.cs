@@ -1,7 +1,7 @@
 using System;
 using Avalonia.Platform.Storage;
 
-namespace VirtualImageLoader.Sources;
+namespace VirtualImageLoader.Avalonia.Sources;
 
 /// <summary>
 /// Describes an image request including optional decode constraints for virtualization.

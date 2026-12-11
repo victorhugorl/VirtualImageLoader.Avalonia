@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 
-namespace VirtualImageLoader.Formats;
+namespace VirtualImageLoader.Avalonia.Formats;
 
 /// <summary>
 /// Carries header bytes, MIME content type, and extension metadata for format detection.

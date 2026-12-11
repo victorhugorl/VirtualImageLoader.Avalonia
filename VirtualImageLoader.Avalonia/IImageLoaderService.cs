@@ -1,10 +1,10 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using VirtualImageLoader.Leases;
-using VirtualImageLoader.Sources;
+using VirtualImageLoader.Avalonia.Leases;
+using VirtualImageLoader.Avalonia.Sources;
 
-namespace VirtualImageLoader;
+namespace VirtualImageLoader.Avalonia;
 
 /// <summary>
 /// Public contract for loading and leasing decoded images.

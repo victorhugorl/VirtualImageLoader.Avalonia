@@ -2,10 +2,10 @@ using System;
 using System.IO;
 using System.Text;
 using System.Threading.Tasks;
-using VirtualImageLoader.Caching;
+using VirtualImageLoader.Avalonia.Caching;
 using Xunit;
 
-namespace VirtualImageLoader.Tests;
+namespace VirtualImageLoader.Avalonia.Tests;
 
 public sealed class DiskByteCacheTests {
     [Fact]

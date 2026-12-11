@@ -1,6 +1,6 @@
 using System;
 
-namespace VirtualImageLoader.Caching;
+namespace VirtualImageLoader.Avalonia.Caching;
 
 /// <summary>
 /// Options controlling persistent disk byte caching.

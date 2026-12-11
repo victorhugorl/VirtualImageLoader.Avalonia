@@ -2,7 +2,7 @@ using System;
 using System.Threading.Tasks;
 using Avalonia.Media.Imaging;
 
-namespace VirtualImageLoader.Formats;
+namespace VirtualImageLoader.Avalonia.Formats;
 
 /// <summary>
 /// Decodes standard raster formats supported by Avalonia/Skia (PNG, JPEG, WebP, GIF, BMP, ICO)

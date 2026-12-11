@@ -3,7 +3,7 @@ using System.Threading;
 using Avalonia;
 using Avalonia.Media;
 
-namespace VirtualImageLoader.Leases;
+namespace VirtualImageLoader.Avalonia.Leases;
 
 internal sealed class SharedImageHandle : IImageHandle {
     private Action? _onRelease;

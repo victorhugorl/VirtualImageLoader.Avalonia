@@ -13,7 +13,7 @@ using Avalonia.Skia;
 using Avalonia.Threading;
 using SkiaSharp;
 
-namespace VirtualImageLoader.Tests;
+namespace VirtualImageLoader.Avalonia.Tests;
 
 internal static class TestSetup {
     private static readonly object InitGate = new();

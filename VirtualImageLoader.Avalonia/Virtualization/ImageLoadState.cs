@@ -1,4 +1,4 @@
-namespace VirtualImageLoader.Virtualization;
+namespace VirtualImageLoader.Avalonia.Virtualization;
 
 /// <summary>
 /// Lifecycle state of a virtualized image control.

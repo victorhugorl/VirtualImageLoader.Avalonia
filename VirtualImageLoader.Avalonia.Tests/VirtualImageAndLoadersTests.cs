@@ -8,15 +8,15 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Threading;
 using SkiaSharp;
-using VirtualImageLoader.Caching;
-using VirtualImageLoader.Formats;
-using VirtualImageLoader.Leases;
-using VirtualImageLoader.Pipeline;
-using VirtualImageLoader.Sources;
-using VirtualImageLoader.Virtualization;
+using VirtualImageLoader.Avalonia.Caching;
+using VirtualImageLoader.Avalonia.Formats;
+using VirtualImageLoader.Avalonia.Leases;
+using VirtualImageLoader.Avalonia.Pipeline;
+using VirtualImageLoader.Avalonia.Sources;
+using VirtualImageLoader.Avalonia.Virtualization;
 using Xunit;
 
-namespace VirtualImageLoader.Tests;
+namespace VirtualImageLoader.Avalonia.Tests;
 
 public sealed class VirtualImageAndLoadersTests {
     public VirtualImageAndLoadersTests() {

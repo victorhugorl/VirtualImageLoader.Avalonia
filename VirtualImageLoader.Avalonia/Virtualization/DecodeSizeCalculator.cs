@@ -1,7 +1,7 @@
 using System;
 using Avalonia;
 
-namespace VirtualImageLoader.Virtualization;
+namespace VirtualImageLoader.Avalonia.Virtualization;
 
 /// <summary>
 /// Computes quantized target decode dimensions from layout bounds and display DPI scaling

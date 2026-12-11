@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
-using VirtualImageLoader.Caching;
-using VirtualImageLoader.Formats;
-using VirtualImageLoader.Pipeline;
-using VirtualImageLoader.Sources;
+using VirtualImageLoader.Avalonia.Caching;
+using VirtualImageLoader.Avalonia.Formats;
+using VirtualImageLoader.Avalonia.Pipeline;
+using VirtualImageLoader.Avalonia.Sources;
 using Xunit;
 
-namespace VirtualImageLoader.Tests;
+namespace VirtualImageLoader.Avalonia.Tests;
 
 public sealed class SharedCancellationTests {
     [Fact]

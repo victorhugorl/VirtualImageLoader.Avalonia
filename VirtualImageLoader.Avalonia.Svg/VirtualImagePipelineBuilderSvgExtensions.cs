@@ -1,7 +1,7 @@
 using System;
-using VirtualImageLoader.Pipeline;
+using VirtualImageLoader.Avalonia.Pipeline;
 
-namespace VirtualImageLoader.Svg;
+namespace VirtualImageLoader.Avalonia.Svg;
 
 /// <summary>
 /// Pipeline builder extensions for enabling SVG image support.

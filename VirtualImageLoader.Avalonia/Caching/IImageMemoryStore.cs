@@ -1,10 +1,10 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using VirtualImageLoader.Formats;
-using VirtualImageLoader.Leases;
+using VirtualImageLoader.Avalonia.Formats;
+using VirtualImageLoader.Avalonia.Leases;
 
-namespace VirtualImageLoader.Caching;
+namespace VirtualImageLoader.Avalonia.Caching;
 
 /// <summary>
 /// Manages shared decoded images, deduplicates concurrent loads, and issues consumer handles.

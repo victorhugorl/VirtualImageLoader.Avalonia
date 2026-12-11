@@ -6,19 +6,19 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Logging;
 using Avalonia.VisualTree;
-using VirtualImageLoader.Leases;
-using VirtualImageLoader.Pipeline;
-using VirtualImageLoader.Sources;
-using VirtualImageLoader.Virtualization;
+using VirtualImageLoader.Avalonia.Leases;
+using VirtualImageLoader.Avalonia.Pipeline;
+using VirtualImageLoader.Avalonia.Sources;
+using VirtualImageLoader.Avalonia.Virtualization;
 
-namespace VirtualImageLoader;
+namespace VirtualImageLoader.Avalonia;
 
 /// <summary>
 /// Attached-property integration for <see cref="Image"/> with lifecycle handle release and downsampling support.
 /// </summary>
 public static class VirtualImageLoader {
-    private static readonly ParametrizedLogger? Logger =
-        Avalonia.Logging.Logger.TryGet(LogEventLevel.Error, "VirtualImageLoader");
+    private static readonly ParametrizedLogger? CurrentLogger =
+        Logger.TryGet(LogEventLevel.Error, "VirtualImageLoader");
 
     private static readonly ConditionalWeakTable<Image, AttachedImageState> States = new();
 
@@ -136,7 +136,7 @@ public static class VirtualImageLoader {
         catch (OperationCanceledException) when (token.CancellationToken.IsCancellationRequested) {
         }
         catch (Exception ex) {
-            Logger?.Log(image, "VirtualImageLoader failed: {0}", ex);
+            CurrentLogger?.Log(image, "VirtualImageLoader failed: {0}", ex);
         }
 
         if (!state.Gate.TryCommitHandle(token, handle))
