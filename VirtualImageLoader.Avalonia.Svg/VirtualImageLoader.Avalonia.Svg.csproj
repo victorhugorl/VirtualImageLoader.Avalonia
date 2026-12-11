@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>VirtualImageLoader.Svg</RootNamespace>
+    <AssemblyName>VirtualImageLoader.Avalonia.Svg</AssemblyName>
+    <Title>VirtualImageLoader.Avalonia.Svg</Title>
+    <Description>SVG format decoder plugin for VirtualImageLoader.Avalonia.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Svg.Skia" />
+    <PackageReference Include="SkiaSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VirtualImageLoader.Avalonia\VirtualImageLoader.Avalonia.csproj" />
+  </ItemGroup>
+</Project>

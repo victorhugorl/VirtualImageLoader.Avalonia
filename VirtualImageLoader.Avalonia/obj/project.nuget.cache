@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "7DOrj+pLxCw=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Familia-Lima\\Documents\\projects\\VirtualImageLoader.Avalonia\\VirtualImageLoader.Avalonia\\VirtualImageLoader.Avalonia.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Familia-Lima\\.nuget\\packages\\avalonia\\12.1.1\\avalonia.12.1.1.nupkg.sha512",
+    "C:\\Users\\Familia-Lima\\.nuget\\packages\\avalonia.buildservices\\11.3.2\\avalonia.buildservices.11.3.2.nupkg.sha512",
+    "C:\\Users\\Familia-Lima\\.nuget\\packages\\avalonia.remote.protocol\\12.1.1\\avalonia.remote.protocol.12.1.1.nupkg.sha512",
+    "C:\\Users\\Familia-Lima\\.nuget\\packages\\microcom.runtime\\0.11.6\\microcom.runtime.0.11.6.nupkg.sha512"
+  ],
+  "logs": []
+}

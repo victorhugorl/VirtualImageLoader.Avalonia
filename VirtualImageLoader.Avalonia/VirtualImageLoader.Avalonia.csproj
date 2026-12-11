@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>VirtualImageLoader</RootNamespace>
+    <AssemblyName>VirtualImageLoader.Avalonia</AssemblyName>
+    <Title>VirtualImageLoader.Avalonia</Title>
+    <Description>Memory-bounded, virtualization-aware asynchronous image loader for Avalonia with extensible format decoding.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="VirtualImageLoader.Avalonia.Tests" />
+  </ItemGroup>
+</Project>

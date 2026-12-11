@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="VirtualImageLoader.Avalonia.Svg/VirtualImageLoader.Avalonia.Svg.csproj" />
+  <Project Path="VirtualImageLoader.Avalonia.Tests/VirtualImageLoader.Avalonia.Tests.csproj" />
+  <Project Path="VirtualImageLoader.Avalonia/VirtualImageLoader.Avalonia.csproj" />
+</Solution>
