@@ -8,8 +8,8 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Threading;
 using SkiaSharp;
-using VirtualImageLoader.Avalonia.Caching;
-using VirtualImageLoader.Avalonia.Formats;
+using Avalonia.Media.Imaging;
+using Avalonia.Controls.Presenters;
 using VirtualImageLoader.Avalonia.Leases;
 using VirtualImageLoader.Avalonia.Pipeline;
 using VirtualImageLoader.Avalonia.Sources;
@@ -105,7 +105,7 @@ public sealed class VirtualImageAndLoadersTests {
                 }
             };
 
-            var scroll = new Avalonia.Controls.Presenters.ScrollContentPresenter {
+            var scroll = new ScrollContentPresenter {
                 Width = 200,
                 Height = 200,
                 CanVerticallyScroll = true,
@@ -214,12 +214,12 @@ public sealed class VirtualImageAndLoadersTests {
         var png = TestImageFactory.CreateEncodedImage(32, 32, SKEncodedImageFormat.Png);
         var fallbackPng = TestImageFactory.CreateEncodedImage(16, 16, SKEncodedImageFormat.Png);
         using var fallbackStream = new System.IO.MemoryStream(fallbackPng);
-        using var fallbackImg = new Avalonia.Media.Imaging.Bitmap(fallbackStream);
+        using var fallbackImg = new Bitmap(fallbackStream);
 
-        Avalonia.Media.Imaging.Bitmap? loadedBitmap = null;
+        Bitmap? loadedBitmap = null;
         var service = new StubLoaderService(_ => {
             using var s = new System.IO.MemoryStream(png);
-            loadedBitmap = new Avalonia.Media.Imaging.Bitmap(s);
+            loadedBitmap = new Bitmap(s);
             return ImageHandle.Owned(loadedBitmap, new PixelSize(32, 32), 4096, "png");
         });
 
@@ -242,10 +242,10 @@ public sealed class VirtualImageAndLoadersTests {
     [Fact]
     public async Task VirtualImageLoaderAttachedPropertiesReleaseOnDetach() {
         var png = TestImageFactory.CreateEncodedImage(48, 48, SKEncodedImageFormat.Png);
-        Avalonia.Media.Imaging.Bitmap? loadedBitmap = null;
+        Bitmap? loadedBitmap = null;
         var service = new StubLoaderService(_ => {
             using var s = new System.IO.MemoryStream(png);
-            loadedBitmap = new Avalonia.Media.Imaging.Bitmap(s);
+            loadedBitmap = new Bitmap(s);
             return ImageHandle.Owned(loadedBitmap, new PixelSize(48, 48), 9216, "png");
         });
 

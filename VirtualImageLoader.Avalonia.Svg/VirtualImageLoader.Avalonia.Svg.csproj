@@ -9,12 +9,12 @@
     <RepositoryUrl>https://github.com/victorhugorl/VirtualImageLoader.Avalonia</RepositoryUrl>
     <PackageProjectUrl>https://github.com/victorhugorl/VirtualImageLoader.Avalonia</PackageProjectUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <UserSecretsId>ef961f03-f868-464e-bb34-5edb595f6971</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Avalonia" />
-    <PackageReference Include="Svg.Skia" />
-    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="Svg.Controls.Skia.Avalonia" />
   </ItemGroup>
 
   <ItemGroup>
